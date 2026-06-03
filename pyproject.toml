@@ -1,0 +1,28 @@
+[project]
+name = "mcgill-course-advisor-agent"
+version = "0.1.0"
+description = "A small single-agent course advising system for a fictional McGill course-planning scenario."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "openai-agents>=0.17.2",
+    "pydantic>=2.10",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+mcgill-advisor = "mcgill_advisor.main:main"
+mcgill-advisor-evals = "mcgill_advisor.evals:main"
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcgill_advisor"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

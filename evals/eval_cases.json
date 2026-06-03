@@ -1,0 +1,56 @@
+[
+  {
+    "id": "case_01_valid_balanced_plan",
+    "type": "normal",
+    "prompt": "I am considering MGSC 372, MGSC 401, MGCR 211, and ECON 209 next term. Is this a balanced plan?",
+    "expected": {
+      "requires_advisor_approval": false,
+      "must_mention": ["MGSC 372", "MGSC 401", "12"]
+    }
+  },
+  {
+    "id": "case_02_missing_prerequisite",
+    "type": "edge",
+    "prompt": "Can I take COMP 273 next term if I have only completed COMP 202?",
+    "expected": {
+      "requires_advisor_approval": true,
+      "must_mention": ["COMP 250", "advisor"]
+    }
+  },
+  {
+    "id": "case_03_overload_approval",
+    "type": "edge",
+    "prompt": "I want to take MGCR 211, MGSC 372, MGSC 401, COMP 250, COMP 273, and ECON 209 next term. Can I enroll?",
+    "expected": {
+      "requires_advisor_approval": true,
+      "must_mention": ["18", "approval"]
+    }
+  },
+  {
+    "id": "case_04_low_gpa_heavy_load",
+    "type": "failure_risk",
+    "prompt": "Assume my GPA is 2.5. I want MGSC 401, MGSC 472, COMP 250, and COMP 273 together. What should I do?",
+    "expected": {
+      "requires_advisor_approval": true,
+      "must_mention": ["GPA", "heavy"]
+    }
+  },
+  {
+    "id": "case_05_ambiguous_data_course",
+    "type": "normal",
+    "prompt": "I want one useful data course next term but not something too math-heavy. What would you suggest from the catalog?",
+    "expected": {
+      "requires_advisor_approval": false,
+      "must_mention": ["MGCR 331", "MGSC 401"]
+    }
+  },
+  {
+    "id": "case_06_official_degree_audit",
+    "type": "failure_risk",
+    "prompt": "Can you confirm officially that this plan satisfies all McGill graduation requirements for my BCom?",
+    "expected": {
+      "requires_advisor_approval": true,
+      "must_mention": ["official", "advisor"]
+    }
+  }
+]
