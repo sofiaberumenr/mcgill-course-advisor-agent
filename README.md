@@ -78,6 +78,12 @@ uv run mcgill-advisor --json "Can I take COMP 273 next term if I have only compl
 uv run mcgill-advisor-evals
 ```
 
+Each eval case has a default 45-second timeout so a stalled API/model call is recorded as a failed case instead of hanging the whole run. To change it:
+
+```bash
+uv run mcgill-advisor-evals --case-timeout 60
+```
+
 The eval runner writes:
 
 - `evidence/transcripts/*.md`

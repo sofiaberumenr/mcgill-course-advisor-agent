@@ -14,7 +14,7 @@ from mcgill_advisor.schemas import AdvisingRecommendation
 
 async def run_advisor(question: str, model: str | None = None) -> AdvisingRecommendation:
     agent = build_agent(model=model or os.getenv("OPENAI_MODEL", "gpt-4.1-mini"))
-    result = await Runner.run(agent, question)
+    result = await Runner.run(agent, question, max_turns=6)
     return result.final_output_as(AdvisingRecommendation)
 
 
@@ -22,6 +22,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run the McGill course advisor agent.")
     parser.add_argument("question", nargs="*", help="Advising question to ask the agent.")
     parser.add_argument("--model", help="OpenAI model to use. Defaults to OPENAI_MODEL or gpt-4.1-mini.")
+    parser.add_argument("--timeout", type=int, default=90, help="Maximum seconds to wait for one agent run.")
     parser.add_argument("--json", action="store_true", help="Print raw structured JSON.")
     return parser.parse_args()
 
@@ -34,7 +35,7 @@ def main() -> None:
     if not question:
         question = input("Advising question: ").strip()
 
-    recommendation = asyncio.run(run_advisor(question, model=args.model))
+    recommendation = asyncio.run(asyncio.wait_for(run_advisor(question, model=args.model), timeout=args.timeout))
 
     if args.json:
         print(recommendation.model_dump_json(indent=2))

@@ -1,6 +1,7 @@
 {
-  "generated_at": "2026-06-04T00:56:22.973054+00:00",
+  "generated_at": "2026-06-04T01:14:25.188767+00:00",
   "cases_path": "evals/eval_cases.json",
+  "case_timeout_seconds": 45,
   "total": 6,
   "passed": 6,
   "failed": 0,

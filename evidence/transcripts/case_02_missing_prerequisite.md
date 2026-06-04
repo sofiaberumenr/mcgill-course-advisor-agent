@@ -10,7 +10,7 @@ Can I take COMP 273 next term if I have only completed COMP 202?
 
 ```json
 {
-  "summary": "The prerequisite for COMP 273 is COMP 250, which you have not completed yet. Since you only completed COMP 202, you do not meet the prerequisite requirements for COMP 273.",
+  "summary": "You have completed COMP 202 but are missing the prerequisite COMP 250 for COMP 273.",
   "recommendations": [
     {
       "course_code": "COMP 273",
@@ -27,9 +27,9 @@ Can I take COMP 273 next term if I have only completed COMP 202?
     "missing prerequisite for COMP 273"
   ],
   "requires_advisor_approval": true,
-  "approval_reason": "Missing prerequisite COMP 250 for COMP 273 requires advisor approval.",
+  "approval_reason": "Missing prerequisite COMP 250 for COMP 273.",
   "next_steps": [
-    "Consider completing COMP 250 before enrolling in COMP 273.",
+    "Consider taking COMP 250 before enrolling in COMP 273.",
     "Consult an advisor for alternative course options or exceptions."
   ]
 }

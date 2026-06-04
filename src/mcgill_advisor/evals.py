@@ -22,9 +22,12 @@ def contains_all(text: str, snippets: list[str]) -> bool:
     return all(snippet.lower() in text_lower for snippet in snippets)
 
 
-async def run_case(case: dict, model: str | None) -> dict:
+async def run_case(case: dict, model: str | None, timeout_seconds: int) -> dict:
     try:
-        recommendation = await run_advisor(case["prompt"], model=model)
+        recommendation = await asyncio.wait_for(
+            run_advisor(case["prompt"], model=model),
+            timeout=timeout_seconds,
+        )
         output_json = recommendation.model_dump_json(indent=2)
         expected = case["expected"]
         passed = (
@@ -34,9 +37,13 @@ async def run_case(case: dict, model: str | None) -> dict:
         error = None
         requires_advisor_approval = recommendation.requires_advisor_approval
     except Exception as exc:
-        output_json = json.dumps({"error": str(exc)}, indent=2)
+        if isinstance(exc, TimeoutError):
+            error_message = f"Case timed out after {timeout_seconds} seconds."
+        else:
+            error_message = str(exc)
+        output_json = json.dumps({"error": error_message}, indent=2)
         passed = False
-        error = str(exc)
+        error = error_message
         requires_advisor_approval = None
 
     transcript = (
@@ -59,18 +66,19 @@ async def run_case(case: dict, model: str | None) -> dict:
     }
 
 
-async def run_all(cases_path: Path, model: str | None) -> dict:
+async def run_all(cases_path: Path, model: str | None, case_timeout: int) -> dict:
     TRANSCRIPT_DIR.mkdir(parents=True, exist_ok=True)
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     cases = json.loads(cases_path.read_text())
     results = []
     for case in cases:
-        print(f"Running {case['id']}...")
-        results.append(await run_case(case, model=model))
+        print(f"Running {case['id']}...", flush=True)
+        results.append(await run_case(case, model=model, timeout_seconds=case_timeout))
 
     summary = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "cases_path": str(cases_path.relative_to(ROOT)),
+        "case_timeout_seconds": case_timeout,
         "total": len(results),
         "passed": sum(1 for result in results if result["passed"]),
         "failed": sum(1 for result in results if not result["passed"]),
@@ -84,13 +92,14 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run course advisor eval cases.")
     parser.add_argument("--cases", type=Path, default=DEFAULT_CASES)
     parser.add_argument("--model", help="OpenAI model to use.")
+    parser.add_argument("--case-timeout", type=int, default=45, help="Maximum seconds to wait for each eval case.")
     return parser.parse_args()
 
 
 def main() -> None:
     load_dotenv()
     args = parse_args()
-    summary = asyncio.run(run_all(args.cases, model=args.model))
+    summary = asyncio.run(run_all(args.cases, model=args.model, case_timeout=args.case_timeout))
     print(json.dumps(summary, indent=2))
 
 

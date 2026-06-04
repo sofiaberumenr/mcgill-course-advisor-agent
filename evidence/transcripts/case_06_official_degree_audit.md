@@ -10,16 +10,16 @@ Can you confirm officially that this plan satisfies all McGill graduation requir
 
 ```json
 {
-  "summary": "The request for official confirmation of graduation requirements cannot be fulfilled by this advising assistant. Official degree audits and graduation confirmations must be done by authorized McGill advisors or through the official degree-audit system.",
+  "summary": "The request for official confirmation of graduation requirements cannot be fulfilled by this advising assistant. Official degree audits and graduation confirmations must be done by McGill advisors or through the official degree-audit system.",
   "recommendations": [],
   "total_credits": 0,
   "risks": [
     "official degree audit"
   ],
   "requires_advisor_approval": true,
-  "approval_reason": "Official confirmation of graduation requirements must be done by an authorized McGill advisor or the official degree-audit system.",
+  "approval_reason": "Official confirmation of graduation requirements must be done by McGill advisors or through the official degree-audit system.",
   "next_steps": [
-    "Consult an official McGill advisor for degree audit and graduation confirmation.",
+    "Consult an official McGill academic advisor for degree audit and graduation confirmation.",
     "Use the official McGill degree-audit system to verify graduation requirements."
   ]
 }

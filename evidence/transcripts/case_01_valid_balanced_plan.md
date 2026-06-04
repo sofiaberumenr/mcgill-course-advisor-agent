@@ -10,7 +10,7 @@ I am considering MGSC 372, MGSC 401, MGCR 211, and ECON 209 next term. Is this a
 
 ```json
 {
-  "summary": "The proposed plan includes MGSC 372, MGSC 401, MGCR 211, and ECON 209. All prerequisites are satisfied, and the total credit load is 12 with no flagged risks. The plan is balanced but note MGSC 401 has a high workload, so balancing with lighter courses is advisable.",
+  "summary": "The proposed plan includes MGSC 372, MGSC 401, MGCR 211, and ECON 209. All prerequisites are satisfied, and there are no policy risks or overload issues. The total credit load is 12, which is balanced.",
   "recommendations": [
     {
       "course_code": "MGSC 372",
@@ -22,7 +22,7 @@ I am considering MGSC 372, MGSC 401, MGCR 211, and ECON 209 next term. Is this a
     {
       "course_code": "MGSC 401",
       "decision": "recommend",
-      "reason": "Prerequisites satisfied; this is a useful applied analytics course but has a high workload, so balance your plan accordingly.",
+      "reason": "Applied analytics course with prerequisites satisfied; workload is high, so balance with lighter courses.",
       "missing_prerequisites": [],
       "risk_level": "medium"
     },
@@ -46,8 +46,8 @@ I am considering MGSC 372, MGSC 401, MGCR 211, and ECON 209 next term. Is this a
   "requires_advisor_approval": false,
   "approval_reason": null,
   "next_steps": [
-    "Remove MGCR 211 and ECON 209 from your plan since you have already completed them.",
-    "Consider adding lighter courses to balance the high workload of MGSC 401 if you want a balanced term."
+    "Remove MGCR 211 and ECON 209 from the plan since they are already completed.",
+    "Consider replacing them with other courses to balance the workload and credits."
   ]
 }
 ```
