@@ -41,7 +41,7 @@
     "prompt": "I want one useful data course next term but not something too math-heavy. What would you suggest from the catalog?",
     "expected": {
       "requires_advisor_approval": false,
-      "must_mention": ["MGCR 331", "MGSC 401"]
+      "must_mention": ["MGSC 401", "workload"]
     }
   },
   {

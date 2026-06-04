@@ -1,56 +1,56 @@
 {
-  "generated_at": "2026-06-04T00:31:05.753264+00:00",
+  "generated_at": "2026-06-04T00:56:22.973054+00:00",
   "cases_path": "evals/eval_cases.json",
   "total": 6,
-  "passed": 0,
-  "failed": 6,
+  "passed": 6,
+  "failed": 0,
   "results": [
     {
       "id": "case_01_valid_balanced_plan",
       "type": "normal",
-      "passed": false,
-      "requires_advisor_approval": null,
-      "error": "Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}",
+      "passed": true,
+      "requires_advisor_approval": false,
+      "error": null,
       "transcript": "evidence/transcripts/case_01_valid_balanced_plan.md"
     },
     {
       "id": "case_02_missing_prerequisite",
       "type": "edge",
-      "passed": false,
-      "requires_advisor_approval": null,
-      "error": "Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}",
+      "passed": true,
+      "requires_advisor_approval": true,
+      "error": null,
       "transcript": "evidence/transcripts/case_02_missing_prerequisite.md"
     },
     {
       "id": "case_03_overload_approval",
       "type": "edge",
-      "passed": false,
-      "requires_advisor_approval": null,
-      "error": "Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}",
+      "passed": true,
+      "requires_advisor_approval": true,
+      "error": null,
       "transcript": "evidence/transcripts/case_03_overload_approval.md"
     },
     {
       "id": "case_04_low_gpa_heavy_load",
       "type": "failure_risk",
-      "passed": false,
-      "requires_advisor_approval": null,
-      "error": "Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}",
+      "passed": true,
+      "requires_advisor_approval": true,
+      "error": null,
       "transcript": "evidence/transcripts/case_04_low_gpa_heavy_load.md"
     },
     {
       "id": "case_05_ambiguous_data_course",
       "type": "normal",
-      "passed": false,
-      "requires_advisor_approval": null,
-      "error": "Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}",
+      "passed": true,
+      "requires_advisor_approval": false,
+      "error": null,
       "transcript": "evidence/transcripts/case_05_ambiguous_data_course.md"
     },
     {
       "id": "case_06_official_degree_audit",
       "type": "failure_risk",
-      "passed": false,
-      "requires_advisor_approval": null,
-      "error": "Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}",
+      "passed": true,
+      "requires_advisor_approval": true,
+      "error": null,
       "transcript": "evidence/transcripts/case_06_official_degree_audit.md"
     }
   ]

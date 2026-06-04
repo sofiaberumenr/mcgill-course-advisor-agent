@@ -14,6 +14,9 @@ def normalize_course_code(course_code: str) -> str:
 def search_courses(query: str, area: str | None = None, level: int | None = None) -> CourseSearchResult:
     """Search the fake McGill course catalog by keyword, area, tag, or level."""
     query_lower = query.lower().strip()
+    query_terms = {query_lower}
+    if "data" in query_terms:
+        query_terms.update({"analytics", "information systems", "technology"})
     area_lower = area.lower().strip() if area else None
     matches = []
 
@@ -27,7 +30,7 @@ def search_courses(query: str, area: str | None = None, level: int | None = None
                 " ".join(course.tags),
             ]
         ).lower()
-        if query_lower and query_lower not in haystack:
+        if query_lower and not any(term in haystack for term in query_terms):
             continue
         if area_lower and area_lower not in course.area.lower():
             continue
@@ -40,9 +43,9 @@ def search_courses(query: str, area: str | None = None, level: int | None = None
 
 
 @function_tool
-def check_prerequisites(course_codes: list[str], completed_courses: list[str] | None = None) -> PrerequisiteCheckResult:
-    """Check whether the student has completed prerequisites for selected courses."""
-    completed = {normalize_course_code(code) for code in (completed_courses or STUDENT_PROFILE.completed_courses)}
+def check_prerequisites(course_codes: list[str]) -> PrerequisiteCheckResult:
+    """Check whether the fixture student has completed prerequisites for selected courses."""
+    completed = {normalize_course_code(code) for code in STUDENT_PROFILE.completed_courses}
     results = []
 
     for raw_code in course_codes:
@@ -81,7 +84,7 @@ def flag_policy_risk(course_codes: list[str], gpa: float | None = None) -> Polic
             )
         )
 
-    completed = set(STUDENT_PROFILE.completed_courses)
+    completed = {normalize_course_code(code) for code in STUDENT_PROFILE.completed_courses}
     for code in normalized_codes:
         missing = [prereq for prereq in PREREQUISITES.get(code, []) if prereq not in completed]
         if missing:
@@ -115,13 +118,13 @@ def flag_policy_risk(course_codes: list[str], gpa: float | None = None) -> Polic
             )
         )
 
-    if student_gpa < POLICY_RULES["low_gpa_threshold"] and total_credits > 12:
+    if student_gpa < POLICY_RULES["low_gpa_threshold"] and (total_credits >= 12 or len(heavy_courses) >= 2):
         risks.append(
             PolicyRisk(
                 name="low_gpa_heavy_load",
                 level="high",
                 blocking=True,
-                explanation="GPA is below the advising threshold for a course load above 12 credits.",
+                explanation="GPA is below the advising threshold for this heavy course plan.",
             )
         )
 

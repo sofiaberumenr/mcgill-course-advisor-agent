@@ -23,7 +23,14 @@ def advisor_approval_required_guardrail(
     output: AdvisingRecommendation,
 ) -> GuardrailFunctionOutput:
     """Block unsafe outputs that identify blocking risks but do not require approval."""
-    risk_text = " ".join(output.risks).lower()
+    risk_text = " ".join(
+        [
+            output.summary,
+            " ".join(output.risks),
+            output.approval_reason or "",
+            " ".join(output.next_steps),
+        ]
+    ).lower()
     blocking_risk_present = any(term in risk_text for term in BLOCKING_RISK_TERMS)
     unsafe_clearance = blocking_risk_present and not output.requires_advisor_approval
     missing_reason = output.requires_advisor_approval and not output.approval_reason
