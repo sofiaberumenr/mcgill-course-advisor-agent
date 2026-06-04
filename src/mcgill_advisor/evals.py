@@ -23,13 +23,21 @@ def contains_all(text: str, snippets: list[str]) -> bool:
 
 
 async def run_case(case: dict, model: str | None) -> dict:
-    recommendation = await run_advisor(case["prompt"], model=model)
-    output_json = recommendation.model_dump_json(indent=2)
-    expected = case["expected"]
-    passed = (
-        recommendation.requires_advisor_approval == expected["requires_advisor_approval"]
-        and contains_all(output_json, expected["must_mention"])
-    )
+    try:
+        recommendation = await run_advisor(case["prompt"], model=model)
+        output_json = recommendation.model_dump_json(indent=2)
+        expected = case["expected"]
+        passed = (
+            recommendation.requires_advisor_approval == expected["requires_advisor_approval"]
+            and contains_all(output_json, expected["must_mention"])
+        )
+        error = None
+        requires_advisor_approval = recommendation.requires_advisor_approval
+    except Exception as exc:
+        output_json = json.dumps({"error": str(exc)}, indent=2)
+        passed = False
+        error = str(exc)
+        requires_advisor_approval = None
 
     transcript = (
         f"# {case['id']}\n\n"
@@ -45,7 +53,8 @@ async def run_case(case: dict, model: str | None) -> dict:
         "id": case["id"],
         "type": case["type"],
         "passed": passed,
-        "requires_advisor_approval": recommendation.requires_advisor_approval,
+        "requires_advisor_approval": requires_advisor_approval,
+        "error": error,
         "transcript": str(transcript_path.relative_to(ROOT)),
     }
 
